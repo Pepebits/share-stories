@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { withRetry } from '../src/utils/retry.js';
-import type { Logger } from '../src/utils/logger.js';
+import { withRetry } from '../src/utils/retry.ts';
+import type { Logger } from '../src/utils/logger.ts';
 
 type Entry = { level: string; message: string; meta?: unknown };
 

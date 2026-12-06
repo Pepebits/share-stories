@@ -1,7 +1,7 @@
-import { Logger } from '../utils/logger.js';
-import { errorMessage } from '../utils/errors.js';
-import { InstagramPublishConfig } from './types.js';
-import { getPublishingLimit, type PublishingLimit } from './graph-api.js';
+import type { Logger } from '../utils/logger.ts';
+import { errorMessage } from '../utils/errors.ts';
+import type { InstagramPublishConfig } from './types.ts';
+import { getPublishingLimit, type PublishingLimit } from './graph-api.ts';
 
 /**
  * Instagram allows 100 API-published posts per rolling 24 hours, and stories
@@ -11,13 +11,15 @@ import { getPublishingLimit, type PublishingLimit } from './graph-api.js';
  */
 
 export class QuotaExceededError extends Error {
-  private constructor(
-    readonly used: number,
-    readonly total: number,
-    readonly reserve: number,
-    message: string
-  ) {
+  readonly used: number;
+  readonly total: number;
+  readonly reserve: number;
+
+  private constructor(used: number, total: number, reserve: number, message: string) {
     super(message);
+    this.used = used;
+    this.total = total;
+    this.reserve = reserve;
   }
 
   static reached(used: number, total: number, reserve: number): QuotaExceededError {
@@ -57,12 +59,15 @@ export const DEFAULT_QUOTA_OPTIONS: QuotaGuardOptions = {
 export class QuotaGuard {
   private limit: PublishingLimit | null = null;
   private fetchedAt = 0;
+  private readonly getConfig: () => InstagramPublishConfig;
+  private readonly options: QuotaGuardOptions;
+  private readonly logger: Logger;
 
-  constructor(
-    private readonly getConfig: () => InstagramPublishConfig,
-    private readonly options: QuotaGuardOptions,
-    private readonly logger: Logger
-  ) {}
+  constructor(getConfig: () => InstagramPublishConfig, options: QuotaGuardOptions, logger: Logger) {
+    this.getConfig = getConfig;
+    this.options = options;
+    this.logger = logger;
+  }
 
   get snapshot(): Readonly<PublishingLimit> | null {
     return this.limit;

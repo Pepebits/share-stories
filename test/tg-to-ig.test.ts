@@ -4,14 +4,14 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { createTgToIgBridge, MAX_RECONNECT_FAILURES } from '../src/bridge/tg-to-ig.js';
-import { StateStore, MAX_ATTEMPTS } from '../src/db/state.js';
-import { QuotaExceededError } from '../src/instagram/quota.js';
-import type { StorySource, StoryMedia } from '../src/telegram/types.js';
-import { TelegramSessionError, sessionLostError } from '../src/telegram/session-error.js';
-import { MediaServer } from '../src/http/media-server.js';
-import { silentLogger } from './helpers/logger.js';
-import { MetaStub } from './helpers/meta-stub.js';
+import { createTgToIgBridge, MAX_RECONNECT_FAILURES } from '../src/bridge/tg-to-ig.ts';
+import { StateStore, MAX_ATTEMPTS } from '../src/db/state.ts';
+import { QuotaExceededError } from '../src/instagram/quota.ts';
+import type { StorySource, StoryMedia } from '../src/telegram/types.ts';
+import { TelegramSessionError, sessionLostError } from '../src/telegram/session-error.ts';
+import { MediaServer } from '../src/http/media-server.ts';
+import { silentLogger } from './helpers/logger.ts';
+import { MetaStub } from './helpers/meta-stub.ts';
 
 // Below the ephemeral range, distinct from graph-api.test.ts's port. See MetaStub.start.
 const MEDIA_PORT = 25812;

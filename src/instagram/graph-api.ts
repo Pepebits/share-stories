@@ -1,11 +1,11 @@
 import axios, { AxiosError } from 'axios';
-import { Logger } from '../utils/logger.js';
-import { errorMessage } from '../utils/errors.js';
-import { StoryMedia } from '../telegram/types.js';
-import { InstagramPublishConfig, PublishTiming } from './types.js';
-import { MediaServer } from '../http/media-server.js';
-import { withRetry } from '../utils/retry.js';
-import { rejectionReason } from './limits.js';
+import type { Logger } from '../utils/logger.ts';
+import { errorMessage } from '../utils/errors.ts';
+import type { StoryMedia } from '../telegram/types.ts';
+import type { InstagramPublishConfig, PublishTiming } from './types.ts';
+import { MediaServer } from '../http/media-server.ts';
+import { withRetry } from '../utils/retry.ts';
+import { rejectionReason } from './limits.ts';
 
 /**
  * Official Instagram Content Publishing — "Instagram API with Instagram Login".

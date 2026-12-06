@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { randomBytes } from 'node:crypto';
-import { Logger } from '../utils/logger.js';
+import type { Logger } from '../utils/logger.ts';
 
 /**
  * Meta's Content Publishing API does not accept file uploads: it fetches the
@@ -55,11 +55,13 @@ export class MediaServer {
   private readonly items = new Map<string, HostedMedia>();
   private server: Server | null = null;
   private sweeper: NodeJS.Timeout | null = null;
+  private readonly config: MediaServerConfig;
+  private readonly logger: Logger;
 
-  constructor(
-    private readonly config: MediaServerConfig,
-    private readonly logger: Logger
-  ) {}
+  constructor(config: MediaServerConfig, logger: Logger) {
+    this.config = config;
+    this.logger = logger;
+  }
 
   async start(): Promise<void> {
     if (this.server) return;

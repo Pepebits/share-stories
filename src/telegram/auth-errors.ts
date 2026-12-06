@@ -7,7 +7,7 @@ import {
   UserDeactivatedBanError,
   UserDeactivatedError,
 } from 'teleproto/errors';
-import { TelegramSessionError, sessionLostError } from './session-error.js';
+import { TelegramSessionError, sessionLostError } from './session-error.ts';
 
 /**
  * The RPC errors that mean this session will never work again and only a fresh login helps.

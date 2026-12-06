@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
-import { isInteractive, NonInteractiveError, prompt, type PromptIO } from '../src/utils/prompt.js';
+import { isInteractive, NonInteractiveError, prompt, type PromptIO } from '../src/utils/prompt.ts';
 
 /**
  * The masked branch once relied on a private readline hook that readline/promises lacks,

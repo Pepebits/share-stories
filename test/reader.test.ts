@@ -1,8 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { TelegramStoryReader } from '../src/telegram/reader.js';
-import type { StoryScope } from '../src/telegram/scope.js';
-import { silentLogger } from './helpers/logger.js';
+import { TelegramStoryReader } from '../src/telegram/reader.ts';
+import type { StoryScope } from '../src/telegram/scope.ts';
+import { silentLogger } from './helpers/logger.ts';
 
 const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0, 0, 0]);
 

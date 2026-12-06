@@ -1,7 +1,7 @@
 import { after, before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { MediaServer } from '../src/http/media-server.js';
-import { silentLogger } from './helpers/logger.js';
+import { MediaServer } from '../src/http/media-server.ts';
+import { silentLogger } from './helpers/logger.ts';
 
 // Below the ephemeral range, so no outgoing connection can be holding them. See MetaStub.start.
 const PORT = 25790;

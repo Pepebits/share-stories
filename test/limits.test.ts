@@ -5,7 +5,7 @@ import {
   MAX_VIDEO_SECONDS,
   MAX_VIDEO_BYTES,
   MAX_PHOTO_BYTES,
-} from '../src/instagram/limits.js';
+} from '../src/instagram/limits.ts';
 
 /**
  * Meta accepts a container for media it will later refuse, then ends it in

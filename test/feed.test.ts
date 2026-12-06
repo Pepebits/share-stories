@@ -7,7 +7,7 @@ import {
   describeTelegramMedia,
   isVideoBuffer,
   type RawPeer,
-} from '../src/telegram/feed.js';
+} from '../src/telegram/feed.ts';
 
 /**
  * Pure Telegram shape-reading, kept apart from teleproto so it is testable

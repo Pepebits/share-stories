@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { replacer } from '../src/utils/logger.js';
+import { replacer } from '../src/utils/logger.ts';
 
 describe('logger replacer', () => {
   it('renders a bigint as a string so JSON.stringify does not throw', () => {

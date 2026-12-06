@@ -8,7 +8,7 @@ import {
   validateLogLevel,
   loadConfig,
   MAX_TIMER_SECONDS,
-} from '../src/config.js';
+} from '../src/config.ts';
 
 // Mirrors how config.ts computes it: this file lives at <root>/test/, so one level up.
 const projectRoot = resolvePath(dirname(fileURLToPath(import.meta.url)), '..');

@@ -6,7 +6,7 @@ import {
   isAllowed,
   ALL_SCOPES,
   DEFAULT_ALLOWED_SCOPES,
-} from '../src/telegram/scope.js';
+} from '../src/telegram/scope.ts';
 
 /**
  * Instagram publishes to every follower and offers no way to narrow it, so

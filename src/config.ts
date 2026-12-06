@@ -1,6 +1,6 @@
-import { parseScopes, type StoryScope } from './telegram/scope.js';
-import { resolveSession, type SessionSource } from './telegram/session.js';
-import { loadDotEnv } from './utils/env.js';
+import { parseScopes, type StoryScope } from './telegram/scope.ts';
+import { resolveSession, type SessionSource } from './telegram/session.ts';
+import { loadDotEnv } from './utils/env.ts';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 

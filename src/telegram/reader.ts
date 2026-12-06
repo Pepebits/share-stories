@@ -1,9 +1,9 @@
 import { TelegramClient, Api } from 'teleproto';
 import { StringSession } from 'teleproto/sessions';
 import { readFile } from 'node:fs/promises';
-import { Logger } from '../utils/logger.js';
-import { errorMessage } from '../utils/errors.js';
-import { StoryMedia, StorySource } from './types.js';
+import type { Logger } from '../utils/logger.ts';
+import { errorMessage } from '../utils/errors.ts';
+import type { StoryMedia, StorySource } from './types.ts';
 import {
   namesOf,
   peerLabel,
@@ -13,12 +13,12 @@ import {
   type RawPeer,
   type RawStory,
   type PeerNames,
-} from './feed.js';
-import { rejectionReason } from '../instagram/limits.js';
-import { storyScope, isAllowed, type StoryScope } from './scope.js';
-import { prompt, isInteractive } from '../utils/prompt.js';
-import { TelegramSessionError, sessionLostError } from './session-error.js';
-import { asSessionError } from './auth-errors.js';
+} from './feed.ts';
+import { rejectionReason } from '../instagram/limits.ts';
+import { storyScope, isAllowed, type StoryScope } from './scope.ts';
+import { prompt, isInteractive } from '../utils/prompt.ts';
+import { TelegramSessionError, sessionLostError } from './session-error.ts';
+import { asSessionError } from './auth-errors.ts';
 
 // Re-exported so callers keep importing it from here; it lives apart so the bridge can test
 // for it without loading the Telegram client.
@@ -52,11 +52,13 @@ export class TelegramStoryReader implements StorySource {
   // Kept beside the client because client.session is typed as the abstract Session, whose
   // save() may return void; StringSession.save() is known to return the string.
   private session: StringSession | null = null;
+  private readonly config: TelegramReaderConfig;
+  private readonly logger: Logger;
 
-  constructor(
-    private readonly config: TelegramReaderConfig,
-    private readonly logger: Logger
-  ) {}
+  constructor(config: TelegramReaderConfig, logger: Logger) {
+    this.config = config;
+    this.logger = logger;
+  }
 
   /** Shared by connect() and login(): a fresh, unconnected client seeded with this session. */
   private newClient(): TelegramClient {

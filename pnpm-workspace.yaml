@@ -16,8 +16,6 @@ verifyStoreIntegrity: true
 # Only these may run install scripts. Everything else is blocked, so a
 # postinstall in some transitive dependency cannot execute during CI.
 allowBuilds:
-  esbuild: true
-  unrs-resolver: true
   # Denied on purpose. bufferutil and utf-8-validate are optional native
   # speedups for ws, which falls back to its JS implementation without them;
   # es5-ext's postinstall only prints a funding notice.

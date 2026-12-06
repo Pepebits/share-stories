@@ -1,4 +1,4 @@
-import { Logger } from './logger.js';
+import type { Logger } from './logger.ts';
 
 export interface RetryOptions {
   maxRetries: number;
