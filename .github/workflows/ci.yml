@@ -69,7 +69,7 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      # Runtime dependencies only. Advisories in eslint and friends never reach
+      # Runtime dependencies only. Advisories in dev tooling never reach
       # the deployed process, and blocking merges on them trains people to
       # ignore the check. Kept as its own job so a new advisory is visibly
       # distinct from a genuine test failure.

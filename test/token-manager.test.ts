@@ -251,8 +251,8 @@ describe('TokenManager', () => {
       await manager.refreshIfNeeded();
 
       assert.equal(alerts.length, 1);
-      assert.match(alerts[0], /expires in 3 day\(s\)/);
-      assert.match(alerts[0], /Cannot refresh/);
+      assert.match(alerts[0] ?? '', /expires in 3 day\(s\)/);
+      assert.match(alerts[0] ?? '', /Cannot refresh/);
     });
 
     it('says so when the token has already expired', async () => {
@@ -265,7 +265,7 @@ describe('TokenManager', () => {
       await manager.refreshIfNeeded();
 
       assert.equal(alerts.length, 1);
-      assert.match(alerts[0], /has expired/);
+      assert.match(alerts[0] ?? '', /has expired/);
     });
 
     // Inside the renewal window but with a week or more to go, a rejection is still routine.

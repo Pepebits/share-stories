@@ -72,17 +72,20 @@ describe('publishStory', () => {
       assert.equal(mediaId, 'published_media_1');
 
       const create = meta.callsTo('POST', '/media')[0];
+      assert.ok(create, 'expected a POST /media call');
       assert.equal(create.path, '/acct_1/media');
       assert.equal(create.body?.media_type, 'STORIES');
       assert.equal(create.authorization, 'Bearer token_abc');
 
       const publish = meta.callsTo('POST', '/media_publish')[0];
+      assert.ok(publish, 'expected a POST /media_publish call');
       assert.equal(publish.body?.creation_id, 'container_1');
     });
 
     it('sends image_url for photos and video_url for videos', async () => {
       await publishStory(story(), config, mediaServer, silentLogger, FAST);
       const photoCall = meta.callsTo('POST', '/media')[0];
+      assert.ok(photoCall, 'expected a POST /media call');
       assert.ok(photoCall.body?.image_url, 'photo should use image_url');
       assert.equal(photoCall.body?.video_url, undefined);
 
@@ -95,6 +98,7 @@ describe('publishStory', () => {
         FAST
       );
       const videoCall = meta.callsTo('POST', '/media')[0];
+      assert.ok(videoCall, 'expected a POST /media call');
       assert.ok(videoCall.body?.video_url, 'video should use video_url');
       assert.equal(videoCall.body?.image_url, undefined);
     });
@@ -485,7 +489,7 @@ describe('publishStory', () => {
     it('revokes the URL after a successful publish', async () => {
       await publishStory(story(), config, mediaServer, silentLogger, FAST);
 
-      const mediaUrl = meta.callsTo('POST', '/media')[0].body?.image_url as string;
+      const mediaUrl = meta.callsTo('POST', '/media')[0]?.body?.image_url as string;
       assert.equal((await fetch(mediaUrl)).status, 404);
     });
 
@@ -494,7 +498,7 @@ describe('publishStory', () => {
 
       await assert.rejects(() => publishStory(story(), config, mediaServer, silentLogger, FAST));
 
-      const mediaUrl = meta.callsTo('POST', '/media')[0].body?.image_url as string;
+      const mediaUrl = meta.callsTo('POST', '/media')[0]?.body?.image_url as string;
       assert.equal((await fetch(mediaUrl)).status, 404);
     });
   });
