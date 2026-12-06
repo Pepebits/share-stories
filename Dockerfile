@@ -52,8 +52,10 @@ LABEL org.opencontainers.image.title="share-stories" \
 
 # The base tag lags the package repository, so a CVE fixed in openssl can
 # still ship in a fresh pull of the tag until this catches it up.
+# libstdc++ and libatomic are what the node binary links against (libatomic
+# from Node 26 on, on x86_64).
 RUN apk upgrade --no-cache \
- && apk add --no-cache libstdc++ \
+ && apk add --no-cache libstdc++ libatomic \
  && addgroup -g 1000 node \
  && adduser -u 1000 -G node -s /bin/sh -D node
 
