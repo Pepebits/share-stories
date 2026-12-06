@@ -230,7 +230,7 @@ async function waitForContainer(
   const deadline = Date.now() + timing.pollTimeoutMs;
 
   for (let attempt = 0; Date.now() < deadline; attempt++) {
-    const delay = timing.pollDelaysMs[Math.min(attempt, timing.pollDelaysMs.length - 1)];
+    const delay = timing.pollDelaysMs[Math.min(attempt, timing.pollDelaysMs.length - 1)] ?? 0;
     await abortableDelay(delay, signal);
 
     let status: ContainerStatus | undefined;

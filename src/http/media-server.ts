@@ -146,7 +146,7 @@ export class MediaServer {
       return;
     }
 
-    const path = (req.url ?? '').split('?')[0];
+    const path = (req.url ?? '').split('?')[0] ?? '';
 
     // Liveness only — deliberately says nothing about stories, tokens, or how many items
     // are hosted, since whatever fronts this can be probed by anyone who reaches it.
@@ -160,8 +160,8 @@ export class MediaServer {
       return;
     }
 
-    const match = TOKEN_PATTERN.exec(path);
-    const item = match ? this.items.get(match[1]) : undefined;
+    const token = TOKEN_PATTERN.exec(path)?.[1];
+    const item = token ? this.items.get(token) : undefined;
 
     // Unknown, malformed, and expired tokens are indistinguishable from outside.
     if (!item || item.expiresAt <= Date.now()) {

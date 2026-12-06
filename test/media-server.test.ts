@@ -163,7 +163,7 @@ describe('MediaServer', () => {
       const { url, release } = server.host(payload, 'video');
       const body = await (await fetch(`${ORIGIN}/health`)).text();
 
-      assert.equal(body.includes(url.split('/media/')[1]), false);
+      assert.equal(body.includes(url.split('/media/')[1] ?? ''), false);
       assert.equal(body, 'ok');
       release();
     });

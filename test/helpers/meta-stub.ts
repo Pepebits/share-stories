@@ -123,7 +123,7 @@ export class MetaStub {
       }
     }
 
-    const path = (req.url ?? '').split('?')[0];
+    const path = (req.url ?? '').split('?')[0] ?? '';
     this.calls.push({
       method: req.method ?? 'GET',
       path,

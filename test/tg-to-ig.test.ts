@@ -175,7 +175,7 @@ describe('createTgToIgBridge', () => {
       await pollOnce(bridgeOver(reader, 3));
 
       assert.equal(alerts.length, 1, 'exactly one message, not one per failure');
-      assert.match(alerts[0], /failed to publish/);
+      assert.match(alerts[0] ?? '', /failed to publish/);
     });
 
     // An alert per failure during an outage is noise, and noise stops being read.
