@@ -32,7 +32,7 @@ jobs:
       # npm and corepack never enter the picture.
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3
         with:
-          runtime: node@24
+          runtime: node@26
           install: false
 
       - name: Install
@@ -63,7 +63,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3
         with:
-          runtime: node@24
+          runtime: node@26
           install: false
 
       - name: Install
@@ -94,6 +94,14 @@ jobs:
           tags: share-stories:scan
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      # The node binary is copied into bare Alpine, so a build can succeed with
+      # a binary that cannot start there (musl or libstdc++ mismatch). Start it,
+      # and load the built-in SQLite the app depends on.
+      - name: Smoke-test the runtime
+        run: >
+          docker run --rm share-stories:scan
+          node -e "require('node:sqlite'); console.log(process.version)"
 
       - name: Scan for known vulnerabilities
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0

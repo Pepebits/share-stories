@@ -80,7 +80,7 @@ republishing every story still active.**
 
 The session cannot be obtained inside a detached container: Telegram sends a
 login code that has to be typed in. Run the one-off login on any machine with
-Node 24.19+:
+Node 26+:
 
 ```bash
 git clone https://github.com/Pepebits/share-stories && cd share-stories
