@@ -10,8 +10,8 @@ import {
   FloodError,
 } from 'teleproto/errors';
 import { Api } from 'teleproto';
-import { asSessionError } from '../src/telegram/auth-errors.js';
-import { TelegramSessionError, sessionLostError } from '../src/telegram/session-error.js';
+import { asSessionError } from '../src/telegram/auth-errors.ts';
+import { TelegramSessionError, sessionLostError } from '../src/telegram/session-error.ts';
 
 const request = { className: 'users.GetUsers' };
 

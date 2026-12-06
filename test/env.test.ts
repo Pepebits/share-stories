@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chmod, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { loadDotEnv } from '../src/utils/env.js';
+import { loadDotEnv } from '../src/utils/env.ts';
 
 describe('loadDotEnv', { skip: process.platform === 'win32' }, () => {
   let dir: string;

@@ -1,10 +1,10 @@
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname } from 'node:path';
-import { Logger } from '../utils/logger.js';
-import { errorMessage } from '../utils/errors.js';
-import { InstagramPublishConfig } from './types.js';
-import { refreshAccessToken } from './graph-api.js';
+import type { Logger } from '../utils/logger.ts';
+import { errorMessage } from '../utils/errors.ts';
+import type { InstagramPublishConfig } from './types.ts';
+import { refreshAccessToken } from './graph-api.ts';
 
 /**
  * Long-lived Instagram tokens expire 60 days after issue, and nothing renews
@@ -68,11 +68,12 @@ export class TokenManager {
   private timer: NodeJS.Timeout | null = null;
   // Edge-triggered: one alert per run of failed refreshes, cleared by the next success.
   private alerted = false;
+  private readonly options: TokenManagerOptions;
+  private readonly logger: Logger;
 
-  constructor(
-    private readonly options: TokenManagerOptions,
-    private readonly logger: Logger
-  ) {
+  constructor(options: TokenManagerOptions, logger: Logger) {
+    this.options = options;
+    this.logger = logger;
     this.token = {
       accessToken: options.envToken,
       expiresAt: null,

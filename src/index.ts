@@ -1,13 +1,13 @@
-import { loadConfig } from './config.js';
-import { createLogger } from './utils/logger.js';
-import { StateStore } from './db/state.js';
-import { TelegramStoryReader, TelegramSessionError } from './telegram/reader.js';
-import { writeSession } from './telegram/session.js';
-import { getAccountInfo, PermanentError } from './instagram/graph-api.js';
-import { TokenManager, DEFAULT_TOKEN_OPTIONS } from './instagram/token-manager.js';
-import { QuotaGuard } from './instagram/quota.js';
-import { MediaServer } from './http/media-server.js';
-import { createTgToIgBridge } from './bridge/tg-to-ig.js';
+import { loadConfig } from './config.ts';
+import { createLogger } from './utils/logger.ts';
+import { StateStore } from './db/state.ts';
+import { TelegramStoryReader, TelegramSessionError } from './telegram/reader.ts';
+import { writeSession } from './telegram/session.ts';
+import { getAccountInfo, PermanentError } from './instagram/graph-api.ts';
+import { TokenManager, DEFAULT_TOKEN_OPTIONS } from './instagram/token-manager.ts';
+import { QuotaGuard } from './instagram/quota.ts';
+import { MediaServer } from './http/media-server.ts';
+import { createTgToIgBridge } from './bridge/tg-to-ig.ts';
 
 const MAINTENANCE_INTERVAL_MS = 30 * 60_000;
 const STORY_HISTORY_DAYS = 30;

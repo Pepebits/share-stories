@@ -4,7 +4,7 @@ import { chmod, mkdtemp, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { StateStore, MAX_ATTEMPTS } from '../src/db/state.js';
+import { StateStore, MAX_ATTEMPTS } from '../src/db/state.ts';
 
 /** A story stays visible for 24h and many polls see it; everything here guards "publish once". */
 describe('StateStore', () => {

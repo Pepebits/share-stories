@@ -4,9 +4,9 @@ import { chmod, mkdtemp, readFile, rm, writeFile, stat, symlink } from 'node:fs/
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { TokenManager, type StoredToken } from '../src/instagram/token-manager.js';
-import { MetaStub, metaError } from './helpers/meta-stub.js';
-import { silentLogger } from './helpers/logger.js';
+import { TokenManager, type StoredToken } from '../src/instagram/token-manager.ts';
+import { MetaStub, metaError } from './helpers/meta-stub.ts';
+import { silentLogger } from './helpers/logger.ts';
 
 const DAY_MS = 86_400_000;
 const seedHash = (token: string): string => createHash('sha256').update(token).digest('hex');

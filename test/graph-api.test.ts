@@ -5,12 +5,12 @@ import {
   PermanentError,
   PublishAbortedError,
   getAccountInfo,
-} from '../src/instagram/graph-api.js';
-import { MediaServer } from '../src/http/media-server.js';
-import type { InstagramPublishConfig, PublishTiming } from '../src/instagram/types.js';
-import type { StoryMedia } from '../src/telegram/types.js';
-import { MetaStub, metaError } from './helpers/meta-stub.js';
-import { silentLogger } from './helpers/logger.js';
+} from '../src/instagram/graph-api.ts';
+import { MediaServer } from '../src/http/media-server.ts';
+import type { InstagramPublishConfig, PublishTiming } from '../src/instagram/types.ts';
+import type { StoryMedia } from '../src/telegram/types.ts';
+import { MetaStub, metaError } from './helpers/meta-stub.ts';
+import { silentLogger } from './helpers/logger.ts';
 
 // Below the ephemeral range, so no outgoing connection can be holding it. See MetaStub.start.
 const MEDIA_PORT = 25811;

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chmod, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { readSession, resolveSession, writeSession } from '../src/telegram/session.js';
+import { readSession, resolveSession, writeSession } from '../src/telegram/session.ts';
 
 describe('telegram session file', () => {
   let dir: string;

@@ -6,12 +6,12 @@
  *   pnpm run login
  */
 import { resolve } from 'node:path';
-import { TelegramStoryReader } from '../src/telegram/reader.js';
-import { writeSession } from '../src/telegram/session.js';
-import { DEFAULT_ALLOWED_SCOPES } from '../src/telegram/scope.js';
-import { createLogger } from '../src/utils/logger.js';
-import { isInteractive } from '../src/utils/prompt.js';
-import { loadDotEnv } from '../src/utils/env.js';
+import { TelegramStoryReader } from '../src/telegram/reader.ts';
+import { writeSession } from '../src/telegram/session.ts';
+import { DEFAULT_ALLOWED_SCOPES } from '../src/telegram/scope.ts';
+import { createLogger } from '../src/utils/logger.ts';
+import { isInteractive } from '../src/utils/prompt.ts';
+import { loadDotEnv } from '../src/utils/env.ts';
 
 loadDotEnv();
 

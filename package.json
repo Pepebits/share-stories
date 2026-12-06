@@ -7,15 +7,15 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "dev": "tsx src/index.ts",
+    "dev": "node src/index.ts",
     "lint": "oxlint --deny-warnings",
     "format": "prettier --write \"{src,test,scripts}/**/*.ts\"",
     "format:check": "prettier --check \"{src,test,scripts}/**/*.ts\"",
-    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "test": "node --test \"test/**/*.test.ts\"",
     "verify": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run build && pnpm test && pnpm audit --prod",
     "typecheck": "tsc --noEmit -p tsconfig.test.json",
-    "login": "tsx scripts/telegram-login.ts",
-    "inspect": "tsx scripts/telegram-inspect.ts"
+    "login": "node scripts/telegram-login.ts",
+    "inspect": "node scripts/telegram-inspect.ts"
   },
   "keywords": [
     "telegram",
@@ -39,7 +39,6 @@
     "oxlint": "~1.95.0",
     "oxlint-tsgolint": "^7.0.2009",
     "prettier": "^3.10.1",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
 }

@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { QuotaGuard, QuotaExceededError, DEFAULT_QUOTA_OPTIONS } from '../src/instagram/quota.js';
-import { getPublishingLimit } from '../src/instagram/graph-api.js';
-import type { InstagramPublishConfig } from '../src/instagram/types.js';
-import { MetaStub, metaError } from './helpers/meta-stub.js';
-import { silentLogger } from './helpers/logger.js';
+import { QuotaGuard, QuotaExceededError, DEFAULT_QUOTA_OPTIONS } from '../src/instagram/quota.ts';
+import { getPublishingLimit } from '../src/instagram/graph-api.ts';
+import type { InstagramPublishConfig } from '../src/instagram/types.ts';
+import { MetaStub, metaError } from './helpers/meta-stub.ts';
+import { silentLogger } from './helpers/logger.ts';
 
 describe('publish quota', () => {
   let meta: MetaStub;

@@ -1,12 +1,12 @@
-import { StorySource, StoryMedia } from '../telegram/types.js';
-import { publishStory, PermanentError, PublishAbortedError } from '../instagram/graph-api.js';
-import { StateStore, MAX_ATTEMPTS } from '../db/state.js';
-import { Logger } from '../utils/logger.js';
-import { errorMessage } from '../utils/errors.js';
-import { InstagramPublishConfig } from '../instagram/types.js';
-import { QuotaGuard, QuotaExceededError } from '../instagram/quota.js';
-import { MediaServer } from '../http/media-server.js';
-import { TelegramSessionError } from '../telegram/session-error.js';
+import type { StorySource, StoryMedia } from '../telegram/types.ts';
+import { publishStory, PermanentError, PublishAbortedError } from '../instagram/graph-api.ts';
+import { StateStore, MAX_ATTEMPTS } from '../db/state.ts';
+import type { Logger } from '../utils/logger.ts';
+import { errorMessage } from '../utils/errors.ts';
+import type { InstagramPublishConfig } from '../instagram/types.ts';
+import { QuotaGuard, QuotaExceededError } from '../instagram/quota.ts';
+import { MediaServer } from '../http/media-server.ts';
+import { TelegramSessionError } from '../telegram/session-error.ts';
 
 /** Consecutive reconnect failures before the bridge gives up and exits. */
 export const MAX_RECONNECT_FAILURES = 5;

@@ -9,9 +9,9 @@ import { TelegramClient, Api } from 'teleproto';
 import { StringSession } from 'teleproto/sessions';
 import { LogLevel } from 'teleproto/extensions/Logger';
 import { resolve } from 'node:path';
-import { loadDotEnv } from '../src/utils/env.js';
-import { namesOf, peerLabel, type RawPeer } from '../src/telegram/feed.js';
-import { resolveSession } from '../src/telegram/session.js';
+import { loadDotEnv } from '../src/utils/env.ts';
+import { namesOf, peerLabel, type RawPeer } from '../src/telegram/feed.ts';
+import { resolveSession } from '../src/telegram/session.ts';
 
 loadDotEnv();
 

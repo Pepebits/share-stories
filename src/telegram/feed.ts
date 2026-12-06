@@ -1,4 +1,4 @@
-import type { MediaFacts } from '../instagram/limits.js';
+import type { MediaFacts } from '../instagram/limits.ts';
 
 /**
  * The teleproto-facing shapes a story feed is built from, and the pure functions
