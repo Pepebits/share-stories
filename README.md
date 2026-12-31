@@ -76,7 +76,22 @@ Widening your own story is your business; widening someone else's is not.
 Values are `public`, `contacts`, `selectedContacts`, `closeFriends`, or `all`.
 A value that cannot be parsed falls back to `public` rather than to the
 default, because a typo should not be able to publish more than you meant.
-Stories with forwarding disabled are never republished.
+
+### Stories with forwarding disabled
+
+A story posted to Telegram without allowing screenshots and forwarding is
+**never republished**. This holds for your own stories too, and no setting
+changes it: `TELEGRAM_STORY_SCOPES=all` widens the audiences carried, not this.
+
+It is a deliberate skip rather than a failure, so there is no alert in Saved
+Messages. Only the log mentions it, once per poll while the story is up:
+
+```
+Skipping story: the author disabled forwarding {"storyId":"..."}
+```
+
+To have the story reach Instagram, post it to Telegram again with screenshots
+and forwarding allowed.
 
 ## Before you share this with anyone
 
