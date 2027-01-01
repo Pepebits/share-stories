@@ -43,7 +43,7 @@ RUN pnpm install --frozen-lockfile --prod
 # That image also carries npm (and here corepack) which nothing runs in
 # production, and deleting them in a later layer would not shrink anything —
 # they would still sit in the parent layer.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 LABEL org.opencontainers.image.title="share-stories" \
       org.opencontainers.image.description="Reposts Telegram stories to Instagram" \
