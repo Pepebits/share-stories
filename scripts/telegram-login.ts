@@ -48,6 +48,7 @@ const reader = new TelegramStoryReader(
     sessionString: process.env.TELEGRAM_SESSION_STRING ?? '',
     // This script only authenticates; it never reads a story.
     allowedScopes: DEFAULT_ALLOWED_SCOPES,
+    ownProtectedStories: false,
   },
   logger
 );

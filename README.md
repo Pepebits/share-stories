@@ -80,8 +80,8 @@ default, because a typo should not be able to publish more than you meant.
 ### Stories with forwarding disabled
 
 A story posted to Telegram without allowing screenshots and forwarding is
-**never republished**. This holds for your own stories too, and no setting
-changes it: `TELEGRAM_STORY_SCOPES=all` widens the audiences carried, not this.
+**not republished**. By default this holds for your own stories too:
+`TELEGRAM_STORY_SCOPES=all` widens the audiences carried, not this.
 
 It is a deliberate skip rather than a failure, so there is no alert in Saved
 Messages. Only the log mentions it, once per poll while the story is up:
@@ -90,8 +90,19 @@ Messages. Only the log mentions it, once per poll while the story is up:
 Skipping story: the author disabled forwarding {"storyId":"..."}
 ```
 
-To have the story reach Instagram, post it to Telegram again with screenshots
-and forwarding allowed.
+To carry your own stories anyway, set:
+
+```
+TELEGRAM_OWN_PROTECTED_STORIES=true
+```
+
+It applies only to the account the bridge is signed in with, and the audience
+rules above still hold. Other people's protected stories, and those of channels,
+are never republished. Turning it on also publishes the protected stories you
+still have up at that moment.
+
+Without it, post the story to Telegram again with screenshots and forwarding
+allowed.
 
 ## Before you share this with anyone
 

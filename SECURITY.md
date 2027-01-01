@@ -21,7 +21,8 @@ Anything that lets someone other than the operator:
   monitored peers' stories;
 - reach the media server's URLs other than through the single-use link handed
   to Meta, or reach media after that link was revoked;
-- widen a story's audience beyond what `TELEGRAM_STORY_SCOPES` allows.
+- widen a story's audience beyond what `TELEGRAM_STORY_SCOPES` allows, or
+  publish a protected story that `TELEGRAM_OWN_PROTECTED_STORIES` does not cover.
 
 Out of scope: rate limiting or policy decisions made by Telegram or Meta,
 vulnerabilities in dependencies that Dependabot already tracks (a PR is more

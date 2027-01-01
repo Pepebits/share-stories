@@ -57,6 +57,21 @@ export function parseIntEnv(
  */
 export const MAX_TIMER_SECONDS = Math.floor((2 ** 31 - 1) / 1000);
 
+/**
+ * Only true/false (any case). Anything else stops startup: a typo must neither publish a
+ * protected story nor leave the setting off without a word.
+ */
+export function parseBoolEnv(key: string, fallback: boolean): boolean {
+  const raw = process.env[key];
+  if (raw === undefined || raw.trim() === '') return fallback;
+
+  const value = raw.trim().toLowerCase();
+  if (value !== 'true' && value !== 'false') {
+    throw new Error(`${key} must be true or false, got: ${raw}`);
+  }
+  return value === 'true';
+}
+
 const LOG_LEVELS = ['error', 'warn', 'info', 'http', 'verbose', 'debug', 'silly'] as const;
 
 /** Winston silently accepts any string and simply never logs at an unknown level. */
@@ -94,6 +109,8 @@ export interface TelegramConfig {
    * so anything but 'public' widens the audience the author chose.
    */
   allowedScopes: StoryScope[];
+  /** Carry the account's own stories even when they disable forwarding. Never anyone else's. */
+  ownProtectedStories: boolean;
 }
 
 export interface InstagramConfig {
@@ -191,6 +208,7 @@ export function loadConfig(): AppConfig {
       sessionFile,
       monitoredPeers: parseListEnv('TELEGRAM_MONITORED_PEERS'),
       allowedScopes: parseScopes(process.env.TELEGRAM_STORY_SCOPES),
+      ownProtectedStories: parseBoolEnv('TELEGRAM_OWN_PROTECTED_STORIES', false),
     },
     instagram: {
       accountId: requireEnv('INSTAGRAM_ACCOUNT_ID'),

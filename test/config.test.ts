@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import {
   validatePublicBaseUrl,
   parseIntEnv,
+  parseBoolEnv,
   validateLogLevel,
   loadConfig,
   MAX_TIMER_SECONDS,
@@ -109,6 +110,31 @@ describe('parseIntEnv', () => {
   it('accepts the maximum itself', () => {
     process.env[KEY] = '65535';
     assert.equal(parseIntEnv(KEY, 0, 1, 65_535), 65_535);
+  });
+});
+
+describe('parseBoolEnv', () => {
+  const KEY = 'TEST_BOOL_ENV';
+  afterEach(() => {
+    delete process.env[KEY];
+  });
+
+  it('uses the fallback when unset or blank', () => {
+    assert.equal(parseBoolEnv(KEY, false), false);
+    process.env[KEY] = '  ';
+    assert.equal(parseBoolEnv(KEY, true), true);
+  });
+
+  it('reads true and false in any case', () => {
+    process.env[KEY] = ' True ';
+    assert.equal(parseBoolEnv(KEY, false), true);
+    process.env[KEY] = 'FALSE';
+    assert.equal(parseBoolEnv(KEY, true), false);
+  });
+
+  it('refuses anything else instead of guessing', () => {
+    process.env[KEY] = 'yes';
+    assert.throws(() => parseBoolEnv(KEY, false), new RegExp(`${KEY} must be true or false`));
   });
 });
 

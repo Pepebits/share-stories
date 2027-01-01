@@ -20,11 +20,15 @@ const story = (id: number, flags: Record<string, unknown> = { public: true }) =>
  * A fake teleproto client. `server` is the truth Telegram would answer with; the feed snapshot
  * is a copy taken when GetAllStories is called, so tests can change the truth afterwards.
  */
-function fakeClient(server: Server, options: { failById?: boolean } = {}) {
+function fakeClient(
+  server: Server,
+  options: { failById?: boolean; selfId?: bigint; peer?: Record<string, bigint> } = {}
+) {
   const calls: string[] = [];
   return {
     calls,
     connected: true,
+    getMe: () => Promise.resolve({ id: options.selfId ?? 9999n, username: 'me' }),
     getInputEntity: (peer: unknown) => Promise.resolve(peer),
     invoke(request: { className: string; id?: number[] }) {
       calls.push(request.className);
@@ -32,7 +36,7 @@ function fakeClient(server: Server, options: { failById?: boolean } = {}) {
         return Promise.resolve({
           peerStories: [
             {
-              peer: { userId: 1001n },
+              peer: options.peer ?? { userId: 1001n },
               stories: Object.values(server).map((entry) => ({ ...entry })),
             },
           ],
@@ -52,9 +56,20 @@ function fakeClient(server: Server, options: { failById?: boolean } = {}) {
   };
 }
 
-function readerWith(client: unknown, allowedScopes: StoryScope[] = ['public']) {
+function readerWith(
+  client: unknown,
+  allowedScopes: StoryScope[] = ['public'],
+  ownProtectedStories = false
+) {
   const reader = new TelegramStoryReader(
-    { apiId: 1, apiHash: 'x', phoneNumber: '', sessionString: '', allowedScopes },
+    {
+      apiId: 1,
+      apiHash: 'x',
+      phoneNumber: '',
+      sessionString: '',
+      allowedScopes,
+      ownProtectedStories,
+    },
     silentLogger
   );
   (reader as unknown as { client: unknown }).client = client;
@@ -123,6 +138,49 @@ describe('TelegramStoryReader audience re-check', () => {
     const client = fakeClient({ 1: story(1, { closeFriends: true }) });
     assert.deepEqual(await collect(readerWith(client)), []);
     assert.ok(!client.calls.includes('stories.GetStoriesByID'));
+  });
+});
+
+describe('TelegramStoryReader own protected stories', () => {
+  const protectedStory = (flags: Record<string, unknown> = { public: true }): Server => ({
+    1: story(1, { ...flags, noforwards: true }),
+  });
+
+  /** Runs the same identification connect() does, so the id comes from getMe(). */
+  async function connectedReader(client: unknown, ownProtectedStories: boolean) {
+    const reader = readerWith(client, ['public'], ownProtectedStories);
+    await (reader as unknown as { identifySelf(): Promise<void> }).identifySelf();
+    return reader;
+  }
+
+  it('publishes one when the setting is on', async () => {
+    const reader = await connectedReader(fakeClient(protectedStory(), { selfId: 1001n }), true);
+    assert.deepEqual(await collect(reader), ['1001:1']);
+  });
+
+  it('drops one when the setting is off', async () => {
+    const reader = await connectedReader(fakeClient(protectedStory(), { selfId: 1001n }), false);
+    assert.deepEqual(await collect(reader), []);
+  });
+
+  it("still drops someone else's", async () => {
+    const reader = await connectedReader(fakeClient(protectedStory(), { selfId: 2002n }), true);
+    assert.deepEqual(await collect(reader), []);
+  });
+
+  it('still drops a channel whose id equals the account id', async () => {
+    const client = fakeClient(protectedStory(), { selfId: 1001n, peer: { channelId: 1001n } });
+    assert.deepEqual(await collect(await connectedReader(client, true)), []);
+  });
+
+  it('still drops one outside the allowed audiences', async () => {
+    const client = fakeClient(protectedStory({ closeFriends: true }), { selfId: 1001n });
+    assert.deepEqual(await collect(await connectedReader(client, true)), []);
+  });
+
+  it('drops every protected story while the account is unknown', async () => {
+    const client = fakeClient(protectedStory(), { selfId: 1001n });
+    assert.deepEqual(await collect(readerWith(client, ['public'], true)), []);
   });
 });
 
