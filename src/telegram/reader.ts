@@ -38,6 +38,8 @@ export interface TelegramReaderConfig {
   sessionString: string;
   /** Story audiences that may be republished. See scope.ts for why. */
   allowedScopes: StoryScope[];
+  /** Republish the connected account's own stories even when they disable forwarding. */
+  ownProtectedStories: boolean;
 }
 
 /** A peer is a user, a channel or a basic group; exactly one of these ids is set. */
@@ -52,6 +54,8 @@ export class TelegramStoryReader implements StorySource {
   // Kept beside the client because client.session is typed as the abstract Session, whose
   // save() may return void; StringSession.save() is known to return the string.
   private session: StringSession | null = null;
+  /** The connected account's user id; null until known, which counts every story as someone else's. */
+  private selfId: string | null = null;
   private readonly config: TelegramReaderConfig;
   private readonly logger: Logger;
 
@@ -68,10 +72,11 @@ export class TelegramStoryReader implements StorySource {
     });
   }
 
-  /** Logs which account this.client just authenticated as, once it is connected. */
-  private async logConnected(): Promise<void> {
+  /** Records and logs which account this.client just authenticated as, once it is connected. */
+  private async identifySelf(): Promise<void> {
     if (!this.client) return;
     const me: RawPeer | undefined = await this.client.getMe();
+    this.selfId = me?.id.toString() ?? null;
     this.logger.info('Telegram connected', {
       as: me ? (namesOf(me).handles[0] ?? me.firstName) : 'unknown',
     });
@@ -91,7 +96,7 @@ export class TelegramStoryReader implements StorySource {
       if (!(await this.client.isUserAuthorized())) throw sessionLostError();
 
       const sessionString = this.session?.save() ?? '';
-      await this.logConnected();
+      await this.identifySelf();
       return sessionString;
     } catch (error) {
       // isUserAuthorized() is the usual detector, but a revoked key can also surface as a typed
@@ -133,7 +138,7 @@ export class TelegramStoryReader implements StorySource {
     });
 
     const sessionString = this.session?.save() ?? '';
-    await this.logConnected();
+    await this.identifySelf();
     return sessionString;
   }
 
@@ -308,9 +313,10 @@ export class TelegramStoryReader implements StorySource {
    * Whether the story's audience or forwarding flag says it must not cross. Instagram cannot
    * publish to a restricted audience — a close-friends story would arrive in front of every
    * follower. Declining is the only way to honour the author's intent;
-   * TELEGRAM_STORY_SCOPES decides which audiences are carried.
+   * TELEGRAM_STORY_SCOPES decides which audiences are carried, and
+   * TELEGRAM_OWN_PROTECTED_STORIES whether the account's own protected stories are.
    */
-  private audienceRefusal(story: RawStory, storyId: string): boolean {
+  private audienceRefusal(peer: Api.TypePeer, story: RawStory, storyId: string): boolean {
     const scope = storyScope(story);
     if (!isAllowed(scope, this.config.allowedScopes)) {
       this.logger.info('Skipping story: its audience does not survive the crossing', {
@@ -322,12 +328,18 @@ export class TelegramStoryReader implements StorySource {
     }
 
     // Forwarding disabled is a weaker signal than the audience flags, but it points the same way.
-    if (story.noforwards) {
+    // Only the author may waive it, so the setting reaches no story but the account's own.
+    if (story.noforwards && !(this.config.ownProtectedStories && this.isSelf(peer))) {
       this.logger.info('Skipping story: the author disabled forwarding', { storyId });
       return true;
     }
 
     return false;
+  }
+
+  /** Only a user peer can be the account: a channel may carry the same number as its id. */
+  private isSelf(peer: Api.TypePeer): boolean {
+    return 'userId' in peer && peer.userId.toString() === this.selfId;
   }
 
   private async toStoryMedia(
@@ -352,14 +364,14 @@ export class TelegramStoryReader implements StorySource {
     const storyId = `${peerId}:${story.id}`;
 
     // Checked on the feed snapshot first so a story that is already refused costs no fetch...
-    if (this.audienceRefusal(story, storyId)) return null;
+    if (this.audienceRefusal(peer, story, storyId)) return null;
 
     // ...and again on a fresh copy, because the snapshot was taken at the start of the cycle and
     // publishing the stories before this one can take minutes. The author may have narrowed the
     // audience since, and Instagram would show the story to every follower.
     const fresh = await this.refetch(peer, story.id, storyId);
     if (!fresh) return null;
-    if (this.audienceRefusal(fresh, storyId)) return null;
+    if (this.audienceRefusal(peer, fresh, storyId)) return null;
     story = fresh;
 
     // Telegram states the size and duration up front, so a story Instagram would refuse can be

@@ -366,5 +366,5 @@ before each publish and pauses when exhausted rather than failing the story.
 | `Instagram credentials rejected` at startup | Token expired or revoked — see [INSTAGRAM_SETUP.md](INSTAGRAM_SETUP.md). |
 | Startup fails with "Telegram session is missing or revoked" | The session was never authenticated, `./data` is not mounted, or it was revoked from **Settings → Devices**. Run `pnpm run login` again. |
 | Nothing is bridged, no errors | `TELEGRAM_MONITORED_PEERS` matches nothing. Run `pnpm run inspect`. |
-| A story never appears and the log says "the author disabled forwarding" | It was posted to Telegram without allowing screenshots and forwarding. Those are never republished, your own included, and no alert is sent. Post it again with both allowed. |
+| A story never appears and the log says "the author disabled forwarding" | It was posted to Telegram without allowing screenshots and forwarding. Those are not republished, and no alert is sent. Post it again with both allowed or, for your own stories, set `TELEGRAM_OWN_PROTECTED_STORIES=true` and recreate the container. |
 | A story was never published and never retried | It failed five times and was written off — the log says so. Stories interrupted by a crash are recovered at startup, so they do not get stuck. |

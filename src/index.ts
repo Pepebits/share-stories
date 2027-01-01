@@ -86,6 +86,7 @@ async function main(): Promise<void> {
       phoneNumber: config.telegram.phoneNumber,
       sessionString: config.telegram.sessionString,
       allowedScopes: config.telegram.allowedScopes,
+      ownProtectedStories: config.telegram.ownProtectedStories,
     },
     logger
   );
