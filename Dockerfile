@@ -11,7 +11,7 @@
 # Also pinned by digest: Docker rebuilds node:26.14.0-alpine (and alpine:3.25)
 # under the same tag whenever Alpine moves, so the tag alone does not say what
 # a build pulls. Dependabot bumps the digest as a pull request like any other.
-FROM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS build
+FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 
 WORKDIR /app
 # Node 25 stopped bundling corepack, so it comes from npm, pinned. It is still
@@ -30,7 +30,7 @@ COPY src ./src
 RUN pnpm run build
 
 
-FROM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS deps
+FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS deps
 
 WORKDIR /app
 RUN npm install -g corepack@0.36.0 && corepack enable
